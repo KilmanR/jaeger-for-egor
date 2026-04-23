@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Справочник для Егора 🦞</title>
+    <style>
+        :root {
+            --primary: #f26522; /* Егерь-оранж */
+            --bg-dark: #0f0f0f;
+            --bg-card: #1a1a1a;
+            --text: #ffffff;
+            --text-gray: #b0b0b0;
+            --border: #2a2a2a;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+
+        header {
+            background: linear-gradient(180deg, #000 0%, #111 100%);
+            border-bottom: 3px solid var(--primary);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .lobster {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 0 10px rgba(242, 101, 34, 0.8));
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .subtitle {
+            color: var(--text-gray);
+            margin-top: 12px;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 28px;
+            border: 1px solid var(--border);
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--primary);
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(242, 101, 34, 0.12);
+            border-color: var(--primary);
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        .card h2 {
+            margin: 0 0 16px;
+            color: var(--primary);
+            font-size: 1.6rem;
+            border-bottom: 1px dashed #333;
+            padding-bottom: 8px;
+        }
+
+        .ingredients {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 18px;
+        }
+
+        .ingredients li {
+            padding: 6px 0;
+            border-bottom: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ingredients li:last-child { border-bottom: none; }
+        
+        .measure { 
+            color: var(--text-gray); 
+            font-weight: 600; 
+            font-size: 0.95rem;
+            background: #222;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .recipe {
+            background: #111;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--text-gray);
+            line-height: 1.45;
+            border-left: 3px solid #333;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #444;
+            font-size: 0.85rem;
+            border-top: 1px solid #1a1a1a;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; gap: 8px; }
+            .lobster { font-size: 1.8rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <!-- ИСПРАВЛЕНИЕ: Теперь здесь настоящие раки 🦞 -->
+        <h1><span class="lobster">🦞</span> для Егора <span class="lobster">🦞</span></h1>
+        <div class="subtitle">10 проверенных рецептов на основе Jägermeister. Готовь, смешивай, наслаждайся.</div>
+    </header>
+
+    <div class="container">
+        <div class="grid">
+
+            <!-- 1 -->
+            <div class="card">
+                <h2>Ягер-бомб</h2>
+                <ul class="ingredients">
+                    <li><span>Егерьмейстер</span> <span class="measure">50 мл</span></li>
+                    <li><span>Энергетик (Red Bull)</span> <span class="measure">150 мл</span></li>
+                    <li><span>Лёд</span> <span class="measure">полный стакан</span></li>
+                </ul>
+                <div class="recipe">Классика вечеринок. В высокий стакан со льдом налей энергетик, сверху аккуратно добавь ликёр. Не перемешивай.</div>
+            </div>
+
+            <!-- 2 -->
+            <div class="card">
+                <h2>Серфер на волне</h2>
+                <ul class="ingredients">
+                    <li><span>Егерьмейстер</span> <span class="measure">30 мл</span></li>
+                    <li><span>Кокосовый ликёр</span> <span class="measure">30 мл</span></li>
+                    <li><span>Ананасовый сок</span> <span class="measure">30 мл</span></li>
+                </ul>
+                <div class="recipe">Сладкий тропический микс. Смешай всё в шейкере со льдом, взболтай 10 секунд и разлей по стопкам или стаканам.</div>
+            </div>
+
+            <!-- 3 -->
+            <div class="card">
+                <h2>Егерь-мул</h2>
+                <ul class="ingredients">
+                    <li><span>Егерьмейстер</span> <span class="measure">50 мл</span></li>
+                    <li><span>Имбирное пиво</span> <span class="measure">100 мл</span></li>
+                    <li><span>Лайм</span> <span class="measure">½ шт</span></li>
+                </ul>
+                <div class="recipe">Освежающий вариант. Выжми лайм в стакан, добавь лёд, налей ликёр и доли имбирное пиво. Укрась долькой лайма.</div>
+            </div>
+
+            <!-- 4 -->
+            <div class="card">
+                <h2>Рутбир-шот</h2>
+                <ul class="ingredients">
+                    <li><span>Егерьмейстер</span> <span class="measure">30 мл</span></li>
+                    <li><span>Рутбир (безалкогольный)</span> <span class="measure">30 мл</span></li>
+                </ul>
+                <div class="recipe">На вкус как газировка с травяным характером. Смешай 1 к 1 в шоте, пей залпом. Идеально как дижестив.</div>
+            </div>
+
+            <!-- 5 -->
+            <div class="card">
+                <h2>Егерита</h2>
+                <ul class="ingredients">
+                    <li><span>Егерьмейстер</span> <span class="measure">40 мл</span></li>
+                    <li><span>Текила</span> <span class="measure">20 мл</span></li>
+                    <li><span>Сок лайма</span> <span class="measure">20 мл</span></li>
+                    <li><span>Сироп агавы</span> <span class="measure">10 мл</span></li>
+                </ul>
+                <div class="recipe">Дерзкая вариация Маргариты. Обмакни край стакана в соль. Всё смешай в шейкере со льдом, взболтай и процеди.</div>
+            </div>
+
+            <!-- 6 -->
+            <div class="card">
+                <h2>Егерь с тоником</h2>
+                <ul class="ingredients">
+                    <li><span>Егерьмейстер</span> <span class="measure">50 мл</span></li>
+                    <li><span>Тоник</span> <span class="measure">100 мл</span></li>
+                    <li><span>Лайм</span> <span class="measure">1 долька</span></li>
+                </ul>
+                <div class="recipe">Лёгкий и горьковатый. В стакан со льдом налей ликёр, доли тоник, выжми дольку лайма и аккуратно перемешай.</div>
+            </div>
+
+            <!-- 7 -->
+            <div class="card">
+                <h2>Чёрная Жанна</h2>
+                <ul class="ingredients">
+                    <li><span>Егерьмейстер</span> <span class="measure">40 мл</span></li>
+                    <li><span>Смородиновый ликёр</span> <span class="measure">20 мл</span></li>
+                    <li><span>Сок чёрной смородины</span> <span class="measure">40 мл</span></li>
+                </ul>
+                <div class="recipe">Ягодный и насыщенный. Смешай в шейкере со льдом, процеди в охлаждённый стакан. Укрась веточкой мяты.</div>
+            </div>
+
+            <!-- 8 -->
+            <div class="card">
+                <h2>Егерь-сауэр</h2>
+                <ul class="ingredients">
+                    <li><span>Егерьмейстер</span> <span class="measure">60 мл</span></li>
+                    <li><span>Лимонный сок</span> <span class="measure">30 мл</span></li>
+                    <li><span>Сахарный сироп</span> <span class="measure">15 мл</span></li>
+                    <li><span>Яичный белок</span> <span class="measure">по желанию</span></li>
+                </ul>
+                <div class="recipe">Баланс кислого и сладкого. Взболтай всё без льда («dry shake»), затем добавь лёд и взболтай снова. Процеди в бокал.</div>
+            </div>
+
+            <!-- 9 -->
+            <div class="card">
+                <h2>Егерь-кофе</h2>
+                <ul class="ingredients">
+                    <li><span>Егерьмейстер</span> <span class="measure">30 мл</span></li>
+                    <li><span>Горячий чёрный кофе</span> <span class="measure">100 мл</span></li>
+                    <li><span>Взбитые сливки</span> <span class="measure">по вкусу</span></li>
+                </ul>
+                <div class="recipe">Согревающий дижестив. В чашку с горячим кофе добавь ликёр, сверху выложи шапку из взбитых сливок. Пей медленно.</div>
+            </div>
+
+            <!-- 10 -->
+            <div class="card">
+                <h2>Четыре всадника</h2>
+                <ul class="ingredients">
+                    <li><span>Егерьмейстер</span> <span class="measure">15 мл</span></li>
+                    <li><span>Jack Daniel's</span> <span class="measure">15 мл</span></li>
+                    <li><span>Jim Beam</span> <span class="measure">15 мл</span></li>
+                    <li><span>Johnnie Walker</span> <span class="measure">15 мл</span></li>
+                </ul>
+                <div class="recipe">Крепкий шот для опытных. Налей все ингредиенты в стопку, пей не дыша. Закусывать не принято.</div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        Справочник для Егора • Пейте ответственно 🦞
+    </footer>
+
+</body>
+</html>
